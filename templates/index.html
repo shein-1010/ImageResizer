@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Image Resizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-layer-group"></i> Image Resizer</h1>
+            <p>Reduce file size without compromising quality.</p>
+        </header>
+
+        <main>
+            <div class="card glass-panel">
+                <!-- Upload Section -->
+                <div id="upload-section" class="upload-area">
+                    <div class="upload-content">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                        <h3>Drag & Drop your image here</h3>
+                        <p>or</p>
+                        <button class="btn-primary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                        <input type="file" id="file-input" accept="image/*,.heic" hidden>
+                        <p class="file-types">Supports JPEG, PNG, HEIC, WEBP</p>
+                    </div>
+                </div>
+
+                <!-- Processing Section (Hidden initially) -->
+                <div id="process-section" class="process-area hidden">
+                    <div class="file-info">
+                        <div class="file-icon">
+                            <i class="fa-regular fa-image"></i>
+                        </div>
+                        <div class="file-details">
+                            <h3 id="filename-display">image.jpg</h3>
+                            <p>Original Size: <span id="original-size-display">0 KB</span></p>
+                        </div>
+                        <button class="btn-icon" id="cancel-btn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+
+                    <div class="controls">
+                        <label for="size-slider">Target Size Percentage</label>
+                        <div class="slider-container">
+                            <span class="slider-value" id="slider-value">50%</span>
+                            <input type="range" id="size-slider" min="10" max="90" value="50" step="5">
+                        </div>
+                        <p class="helper-text">Estimated new size: <span id="estimated-size">...</span></p>
+                    </div>
+
+                    <button id="process-btn" class="btn-primary full-width">
+                        <i class="fa-solid fa-compress"></i> Compress Image
+                    </button>
+                </div>
+
+                <!-- Result Section (Hidden initially) -->
+                <div id="result-section" class="result-area hidden">
+                    <div class="success-animation">
+                        <i class="fa-regular fa-circle-check"></i>
+                    </div>
+                    <h2>Compression Complete!</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">New Size</span>
+                            <span class="stat-value" id="new-size-display">0 KB</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Reduction</span>
+                            <span class="stat-value highlight" id="reduction-display">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a id="download-link" href="#" class="btn-primary">
+                            <i class="fa-solid fa-download"></i> Download
+                        </a>
+                        <button id="reset-btn" class="btn-secondary">Compress Another</button>
+                    </div>
+                </div>
+                
+                <!-- Loading Overlay -->
+                <div id="loading-overlay" class="loading-overlay hidden">
+                    <div class="spinner"></div>
+                    <p>Processing...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
